@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze</title>
 <meta name="description" content="LoNG learns humanoid locomotion, goal-directed navigation, and gaze control in one policy and one training stage.">
+<link rel="canonical" href="https://long-humanoid.github.io/">
+<!-- the card that a shared link shows -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://long-humanoid.github.io/">
+<meta property="og:title" content="LoNG: Learning Unified Humanoid Locomotion, Navigation, and Gaze">
+<meta property="og:description" content="LoNG learns humanoid locomotion, goal-directed navigation, and gaze control in one policy and one training stage.">
+<meta property="og:image" content="https://long-humanoid.github.io/assets/hero/reel-poster.jpg">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="960">
+<meta property="og:image:alt" content="A humanoid robot on outdoor stairs, seen from behind">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fff'/%3E%3Crect x='5' y='8' width='22' height='4' rx='2' fill='%230072B2'/%3E%3Crect x='5' y='14' width='11' height='4' rx='2' fill='%23009E73'/%3E%3Crect x='5' y='20' width='16' height='4' rx='2' fill='%23D55E00'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -406,7 +417,8 @@ dialog.zoom p:empty { display: none; }
 
 dialog.film { border: 0; padding: 0; width: min(1280px, 94vw); background: var(--paper); border-radius: 12px; overflow: hidden; }
 dialog.film::backdrop { background: rgba(26, 26, 26, 0.72); }
-dialog.film video { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; }
+dialog.film video, dialog.film iframe { width: 100%; height: auto; aspect-ratio: 16 / 9; display: block; border: 0; }
+dialog.film [hidden] { display: none; }
 dialog.film video:focus { outline: none; }
 dialog.film form { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px 8px 16px; }
 dialog.film form b { font: 500 14px/1 var(--sans); color: var(--ink); }
@@ -458,9 +470,20 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
   .group:nth-child(3) .tabs { grid-column: 2; grid-row: 2; }
   .group:nth-child(3) .texts { grid-column: 2; grid-row: 3; align-content: start; }
 }
-/* the table of results is wider than the window: say that it scrolls */
-@media (max-width: 676px) {
-  .tablewrap::before { content: "Swipe the table sideways for all columns"; display: block; position: sticky; left: 0; width: max-content; margin-bottom: 6px; font: 400 12.5px/1.3 var(--sans); color: var(--mute); }
+/* the table of results is wider than the window: the column of the discounts and its note rest, so that the success on the terrain suite stands in the window */
+@media (max-width: 1023px) {
+  table.res { min-width: 0; }
+  table.res thead tr:first-child th:nth-child(2), table.res tbody tr:not(.group) td:nth-child(2), .tnote .gl { display: none; }
+}
+@media (max-width: 800px) {
+  table.res { font-size: 14px; }
+  table.res th, table.res td { padding-left: 6px; padding-right: 6px; }
+  table.res .l { padding-left: 0; }
+  table.res .gap, table.res th[colspan].gap { padding-left: 24px; }
+  .tablewrap .bar { width: 48px; }
+}
+@media (max-width: 589px) {
+  .tablewrap::before { content: "Swipe the table sideways for the maze suite"; display: block; position: sticky; left: 0; width: max-content; margin-bottom: 6px; font: 400 12.5px/1.3 var(--sans); color: var(--mute); }
 }
 /* phone: one column throughout */
 @media (max-width: 700px) {
@@ -527,7 +550,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
     <p class="lead">LoNG learns whole-body control, goal-directed navigation, and gaze in one recurrent policy, trained jointly from scratch.</p>
     <div class="actions">
       <a class="btn solid" href="https://arxiv.org/abs/2612.15247" target="_blank" rel="noopener">Paper (arXiv)</a>
-      <button type="button" class="btn" data-film="video">Video (4:04)</button>
+      <button type="button" class="btn" data-film="video">Paper video (4:04)</button>
     </div>
   </div>
   <figure class="cover">
@@ -554,7 +577,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
     <div class="head">
       <div class="label">On the robot</div>
       <h2>The policy chooses its route, speed, gaze, and footholds itself</h2>
-      <p>A Unitree G1 with an actuated neck and a ZED&nbsp;X stereo camera; the policy runs on board at 50&nbsp;Hz. Below each video, at the same instant: the robot's depth image, and the height grid that the policy receives.</p>
+      <p>A Unitree G1 with an actuated neck and a ZED&nbsp;X stereo camera; the policy runs on board at 50&nbsp;Hz. The only command is a goal pose; the robot is given no map, path, or waypoint. An onboard state estimator with a lidar supplies the pose of the torso. Below each video, at the same instant: the robot's depth image, and the height grid that the policy receives.</p>
       <ul class="key" aria-label="Key of the depth image and the height grid">
         <li><i class="hatch"></i>depth image: no return</li>
         <li><i class="none"></i>grid: not observed</li>
@@ -834,8 +857,8 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
         <div class="words">
           <ul class="legend" aria-label="Key">
             <li><i class="robot"></i>robot</li>
-            <li><i class="look thick"></i>stability horizon: the next 0.4&nbsp;s</li>
-            <li><i class="path thick"></i>navigation horizon: the next 6.7&nbsp;s</li>
+            <li><i class="look thick"></i>path walked in the next 0.4&nbsp;s (stability horizon)</li>
+            <li><i class="path thick"></i>path walked in the next 6.7&nbsp;s (navigation horizon)</li>
             <li><i class="look perc aim"></i>gaze</li>
           </ul>
           <figcaption><b>A recorded walk: five goals on the obstacle course.</b> The navigation horizon reaches around the next obstacle. The head turns before the torso does.</figcaption>
@@ -914,7 +937,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
       </div>
       <figure>
         <button type="button" data-zoom="assets/fig/overview.svg" aria-label="Enlarge the figure"><img src="assets/fig/overview.svg" alt="Data flow of the policy: the depth image is reprojected into a height grid, encoded, joined with proprioception and goal, integrated by a recurrent memory, and mapped to targets for 23 body joints and 2 neck joints; the neck moves the camera. In training only: a stability critic and a navigation critic feed a horizon-split policy update, and a terrain decoder is supervised by the true terrain height." width="1029" height="338" loading="lazy"></button>
-        <figcaption><b>Policy and training signals.</b> The shaded frame encloses the policy, and green marks the gaze. The two critics and the terrain decoder are used in training only.</figcaption>
+        <figcaption><b>Policy and training signals.</b> The shaded frame encloses the policy, and green marks the gaze. The two critics and the terrain decoder are used in training only. SRU: spatially-enhanced recurrent unit.</figcaption>
       </figure>
     </div>
   </div>
@@ -939,7 +962,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
 <tr class="group own"><td colspan="6">Our reward, separate horizons</td></tr>
 <tr class="ours"><td class="l">LoNG</td><td class="n">split<sup>b</sup></td><td class="barcell"><span class="bar strong"><i style="width:80.9%"></i></span><b>80.9</b></td><td class="n">6.6</td><td class="barcell gap"><span class="bar strong"><i style="width:64.6%"></i></span><b>64.6</b></td><td class="n">9.8</td></tr>
 </tbody></table>
-<p class="tnote">Success and physical-failure rates in percent; the remaining goals run out of time. <sup>a</sup> With a heading tolerance of 0.5 rad, matched to this reward; with 0.1 rad, as in the other rows: 0.2 (terrain) and 0.2 (maze). <sup>b</sup> Stability (0.95, 0.95), navigation (0.997, 0.97).</p>
+<p class="tnote">Success and physical-failure rates in percent; the remaining goals run out of time. <sup>a</sup> Counted with a heading tolerance of 0.5 rad, matched to this reward; with the 0.1 rad of the other rows, it reaches 0.2&#8239;% on both suites. <span class="gl"><sup>b</sup> Stability (0.95, 0.95), navigation (0.997, 0.97).</span></p>
     </div>
     <div class="finds">
       <div class="label">A closer look</div>
@@ -1150,7 +1173,8 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
 
 <dialog class="film" id="filmd" aria-labelledby="filmt">
   <form method="dialog"><b id="filmt"></b><button>Close</button></form>
-  <video id="filmv" controls playsinline preload="none" width="1920" height="1080"></video>
+  <video id="filmv" controls playsinline preload="none" width="1920" height="1080" hidden></video>
+  <iframe id="filmy" width="1920" height="1080" hidden allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
 </dialog>
 
 <dialog class="zoom" id="zoom" aria-label="Enlarged figure">
@@ -1464,18 +1488,23 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
   });
 
   // two videos share one dialog: the video of the paper (its button beside the paper) and the full footage of the
-  // robot (a click on the opening video, which rests meanwhile, or the button below the clips)
-  var FILMS = { video: ['assets/film/long-video.mp4', 'assets/film/video-poster.jpg', 'Video'],
-                footage: ['assets/film/long-film.mp4', 'assets/film/poster.jpg', 'Full footage'] };
-  var filmd = el('filmd'), v = el('filmv');
+  // robot (a click on the opening video, which rests meanwhile, or the button below the clips). A video plays from
+  // YouTube, in its player, or from its file
+  var FILMS = {"video": {"name": "Paper video", "youtube": "igfzqRnQXxc"}, "footage": {"name": "Full footage", "src": "assets/film/long-film.mp4", "poster": "assets/film/poster.jpg"}};
+  var filmd = el('filmd'), v = el('filmv'), tube = el('filmy');
   function watch(kind) {
     if (!filmd.showModal || filmd.open) return;
-    if (v.dataset.kind !== kind) { v.dataset.kind = kind; v.poster = FILMS[kind][1]; v.src = FILMS[kind][0]; el('filmt').textContent = FILMS[kind][2]; }
-    rv.pause(); filmd.showModal(); v.focus({ preventScroll: true }); start(v);   // the keys go to the player, not to Close
+    var film = FILMS[kind];
+    el('filmt').textContent = tube.title = film.name;
+    tube.hidden = !film.youtube; v.hidden = !tube.hidden;
+    if (film.youtube) tube.src = 'https://www.youtube-nocookie.com/embed/' + film.youtube + '?autoplay=1&rel=0';
+    else if (v.dataset.kind !== kind) { v.dataset.kind = kind; v.poster = film.poster; v.src = film.src; }
+    rv.pause(); filmd.showModal();
+    if (!film.youtube) { v.focus({ preventScroll: true }); start(v); }   // the keys go to the player, not to Close
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-film]'), function (b) { b.addEventListener('click', function () { watch(b.dataset.film); }); });
   rv.addEventListener('click', function () { watch('footage'); });
-  filmd.addEventListener('close', function () { v.pause(); if (rwanted) start(rv); });
+  filmd.addEventListener('close', function () { v.pause(); tube.removeAttribute('src'); if (rwanted) start(rv); });   // the player of YouTube goes with the dialog
   filmd.addEventListener('click', function (e) { if (e.target === filmd) filmd.close(); });
 
   // figures: enlarge on click. A diagram of the page shows itself larger; a link opens a figure of the paper with its caption
