@@ -556,6 +556,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
   <figure class="cover">
     <div class="picture">
       <video id="reelv" poster="assets/hero/reel-poster.jpg" muted loop playsinline preload="auto" width="1920" height="960" aria-label="The robot in real time: down a flight of outdoor stairs, around the end of a low wall onto a flight of stairs, up an outdoor stair and through its gate, up an open staircase, between swing benches on an office floor, and past a high table">
+        <source src="assets/hero/reel-phone.mp4" type="video/mp4" media="(max-width: 700px)"><!-- a phone takes the copy of 960 pixels: the same frames, less than half the data -->
         <source src="assets/hero/reel.mp4" type="video/mp4">
       </video>
       <button type="button" class="watch" data-film="footage"><svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>Full footage <span>1:39</span></button>
