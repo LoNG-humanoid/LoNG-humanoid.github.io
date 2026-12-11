@@ -1319,6 +1319,10 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
       </figure>
     </div>
     <p class="cap"><b>LoNG in furnished homes, in simulation.</b> Three successful episodes of the paper's policy, replayed from their record in real time. The disc marks the goal, and the label counts the straight-line distance to it. The homes are from the <a href="https://huggingface.co/datasets/spatialverse/InteriorAgent" rel="noopener">InteriorAgent</a> dataset (SpatialVerse Research Team, Manycore Tech Inc., 2025), used under its <a href="https://kloudsim-usa-cos.kujiale.com/InteriorAgent/InteriorAgent_Terms_of_Use.pdf" rel="noopener">terms of use</a> for non-commercial research. They are shown without ceilings; the wooden steps are added for the test.</p>
+    <div class="after">
+      <button type="button" class="btn" data-film="reel">Indoor reel (1:28)</button>
+      <p>The robot in an office building, then two of these walks from start to goal, in one video.</p>
+    </div>
   </div>
 </section>
 
@@ -1696,10 +1700,10 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
     whenVisible(tile, function () { visible = true; if (!held) start(videos[at]); }, function () { visible = false; videos[at].pause(); });
   });
 
-  // two videos share one dialog: the video of the paper (its button beside the paper) and the full footage of the
-  // robot (a click on the opening video, which rests meanwhile, or the button below the clips). A video plays from
-  // YouTube, in its player, or from its file
-  var FILMS = {"video": {"name": "Paper video", "youtube": "igfzqRnQXxc"}, "footage": {"name": "Full footage", "youtube": "JrvDBm3GTqs"}};
+  // the videos share one dialog: the video of the paper (its button beside the paper), the full footage of the
+  // robot (a click on the opening video, which rests meanwhile, or the button below the clips) and the indoor reel
+  // (its button below the home clips). A video plays from YouTube, in its player, or from its file
+  var FILMS = {"video": {"name": "Paper video", "youtube": "igfzqRnQXxc"}, "footage": {"name": "Full footage", "youtube": "JrvDBm3GTqs"}, "reel": {"name": "Indoor reel", "youtube": "DeUcK2KHpKc"}};
   var filmd = el('filmd'), v = el('filmv'), tube = el('filmy');
   function watch(kind) {
     if (!filmd.showModal || filmd.open) return;

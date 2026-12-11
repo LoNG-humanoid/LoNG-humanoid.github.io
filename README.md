@@ -2,7 +2,7 @@
 
 [![A humanoid robot on outdoor stairs, seen from behind](assets/hero/reel-poster.jpg)](https://long-humanoid.github.io/)
 
-**[Project page](https://long-humanoid.github.io/)** · **[Paper](https://arxiv.org/abs/2612.15247)** · **[Paper video](https://youtu.be/igfzqRnQXxc)** · **[Full footage](https://youtu.be/JrvDBm3GTqs)**
+**[Project page](https://long-humanoid.github.io/)** · **[Paper](https://arxiv.org/abs/2612.15247)** · **[Paper video](https://youtu.be/igfzqRnQXxc)** · **[Full footage](https://youtu.be/JrvDBm3GTqs)** · **[Indoor reel](https://youtu.be/DeUcK2KHpKc)**
 
 Fan Yang<sup>1</sup>, David Hoeller<sup>2</sup>, Mitja Alge<sup>2</sup>, Dylan Vogel<sup>2</sup>, Julian Nubert<sup>2</sup>, Nikita Rudin<sup>2</sup>, Cesar Cadena<sup>1</sup>, Marco Hutter<sup>1</sup>
 
