@@ -74,6 +74,7 @@ em { font-style: italic; }
 .top nav { display: flex; align-items: center; gap: 26px; font: 500 14.5px/1 var(--sans); }
 .top nav a { text-decoration: none; color: var(--mute); padding: 6px 0; }
 .top nav a:hover, .top nav a.on { color: var(--ink); }
+.menu { display: none; }
 .btn { cursor: pointer; display: inline-flex; align-items: center; gap: 8px; font: 500 15px/1 var(--sans); text-decoration: none; padding: 12px 20px; border-radius: 999px; border: 1px solid var(--ink); color: var(--ink); background: var(--paper); transition: background 0.18s, color 0.18s; }
 .btn:hover { background: var(--ink); color: var(--paper); }
 .btn.solid { background: var(--ink); color: var(--paper); }
@@ -607,9 +608,20 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
 @media (max-width: 589px) {
   .tablewrap::before { content: "Swipe the table sideways for the maze suite"; display: block; position: sticky; left: 0; width: max-content; margin-bottom: 6px; font: 400 12.5px/1.3 var(--sans); color: var(--mute); }
 }
-/* top bar: the section links need about 700 px, so below 740 px only the paper link stays */
+/* top bar: the section links need about 700 px. Below 740 px the bar names the section in view, and a tap on that name rolls
+   the list of all sections down from the bar */
 @media (max-width: 739px) {
-  .top nav a:not(.keep) { display: none; }
+  .top.open { background: var(--paper); }
+  .menu { all: unset; display: inline-flex; align-items: center; gap: 9px; cursor: pointer; padding: 12px 0 12px 16px; font: 500 14.5px/1 var(--sans); color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .menu:focus-visible { outline: 2px solid var(--fast); outline-offset: 3px; border-radius: 2px; }
+  .menu svg { width: 10px; height: 6px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform 0.26s; }
+  .top.open .menu svg { transform: rotate(180deg); }
+  .top nav { position: absolute; left: 0; right: 0; top: 100%; margin-top: 1px; display: block; max-height: calc(100vh - 59px); overflow-y: auto; padding: 2px 28px 8px; background: var(--paper); border-bottom: 1px solid var(--hair); box-shadow: 0 22px 34px -22px rgba(0, 0, 0, 0.22); font-size: 16px; visibility: hidden; clip-path: inset(0 0 100% 0); transition: clip-path 0.26s cubic-bezier(0.3, 0, 0.2, 1), visibility 0s 0.26s; }
+  .top.open nav { visibility: visible; clip-path: inset(0 0 -40px 0); transition-delay: 0s; }   /* open to below its lower edge, for the shadow */
+  .top nav a { display: flex; align-items: center; justify-content: space-between; padding: 16px 0; }
+  .top nav a + a { border-top: 1px solid var(--hair); }
+  .top nav a.on::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); }
+  .top nav a[target]::after { content: "\2197\FE0E"; font-size: 14px; color: var(--mute); }
 }
 /* phone: one column throughout */
 @media (max-width: 700px) {
@@ -631,6 +643,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
 }
 @media (max-width: 560px) {
   .sheet { padding-left: 18px; padding-right: 18px; }
+  .top nav { padding-left: 18px; padding-right: 18px; }
   .find { display: block; }
   .home { display: block; }
   .home .screen { margin: 0 0 16px; }
@@ -653,14 +666,15 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
 <header class="top">
   <div class="sheet">
     <a class="mark" href="#top" aria-label="LoNG, top of the page">LoNG<span class="scalebar" aria-hidden="true"><i></i><i></i><i></i></span></a>
-    <nav aria-label="Sections">
+    <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="sections"><span id="nowin">Contents</span><svg viewBox="0 0 10 6" aria-hidden="true"><path d="M1 1l4 4 4-4"/></svg></button>
+    <nav id="sections" aria-label="Sections">
       <a href="#robot">On the robot</a>
       <a href="#sim">In simulation</a>
       <a href="#method">Method</a>
       <a href="#results">Results</a>
       <a href="#next">One more thing</a>
       <a href="#paper">Abstract</a>
-      <a class="keep" href="https://arxiv.org/abs/2612.15247" target="_blank" rel="noopener">Paper</a>
+      <a href="https://arxiv.org/abs/2612.15247" target="_blank" rel="noopener">Paper</a>
     </nav>
   </div>
 </header>
@@ -1728,6 +1742,7 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
   // sections may not reach that line on a tall screen, the last section in view; after a click, the link clicked until the
   // reader scrolls on
   var links = Array.prototype.slice.call(document.querySelectorAll('.top nav a[href^="#"]'));
+  var bar = document.querySelector('.top'), menu = el('menu'), nowin = el('nowin');
   var parts = links.map(function (a) { return el(a.getAttribute('href').slice(1)); });
   var held = null;
   var mark = function () {
@@ -1738,12 +1753,22 @@ dialog.film form button { font: 500 13px/1 var(--sans); padding: 7px 12px; borde
       if (end ? r.top < innerHeight : r.top <= line && r.bottom > line) current = links[i];
     });
     links.forEach(function (a) { a.classList.toggle('on', a === current); });
+    nowin.textContent = current ? current.textContent : 'Contents';
   };
   links.forEach(function (a) { a.addEventListener('click', function () { held = a; mark(); }); });
   ['wheel', 'pointerdown', 'keydown'].forEach(function (type) { addEventListener(type, function () { held = null; }, { passive: true }); });
   addEventListener('scroll', mark, { passive: true });
   addEventListener('resize', mark);
   mark();
+
+  // phone: the bar names the section in view; a tap on the name rolls the list of sections down, and a choice, a tap beside
+  // the list, or Escape rolls it up again
+  var roll = function (open) { bar.classList.toggle('open', open); menu.setAttribute('aria-expanded', open ? 'true' : 'false'); };
+  menu.addEventListener('click', function () { roll(!bar.classList.contains('open')); });
+  bar.addEventListener('click', function (e) { if (e.target.closest('a')) roll(false); });
+  addEventListener('pointerdown', function (e) { if (!bar.contains(e.target)) roll(false); }, { passive: true });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape' && bar.classList.contains('open')) { roll(false); menu.focus(); } });
+  addEventListener('resize', function () { if (innerWidth >= 740) roll(false); });
 })();
 </script>
 </body>
